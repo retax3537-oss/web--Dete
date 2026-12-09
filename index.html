@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASE CLOSED | 명탐정 코난 아카이브</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- 즐겨찾기 / 시청 체크리스트 스타일 -->
+  <link rel="stylesheet" href="favorites.css" />
+  <!-- Pretendard 폰트 로드 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">🔍</span>
+        CASE CLOSED
+      </a>
+      <nav aria-label="주요 메뉴">
+        <ul class="nav-links">
+          <li><a href="#about">FILE</a></li>
+          <li><a href="#episodes">EPISODES</a></li>
+          <li><a href="#movies">MOVIES</a></li>
+          <li><a href="#characters">FILES</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 (시네마틱 배경 이미지 적용) -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-image"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="case-tag">TRUTH IS ALWAYS ONE</p>
+      <h1 class="hero-title">진실은 언제나 단 하나!</h1>
+      <p id="typing-quote" class="hero-subtitle"></p>
+      <a href="#episodes" class="btn btn-primary">사건 파일 열람</a>
+    </div>
+  </section>
+
+  <main>
+    <!-- 작품 소개 섹션 -->
+    <section id="about" class="section container">
+      <div class="section-header text-center">
+        <span class="section-label">OVERVIEW</span>
+        <h2>작품 소개</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-img-box">
+          <!-- 여기에 코난 메인 이미지 삽입 (예: images/main_visual.jpg) -->
+          <div class="placeholder-img">🕵️‍♂️</div>
+        </div>
+        <div class="about-text">
+          <p class="lead">
+            검은 조직의 음모로 어린아이가 되어버린 천재 고등정 탐정 쿠도 신이치.
+            그는 '에도가와 코난'이라는 이름으로 정체를 숨기고, 주변의 사건들을 해결하며 조직의 실체를 쫓는다.
+          </p>
+          <div class="about-icons">
+            <div class="icon-item"><span>📺</span> 1996~ 방영 중</div>
+            <div class="icon-item"><span>💊</span> APTX4869</div>
+            <div class="icon-item"><span>🧠</span> 레전드 추리물</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 명작 에피소드 섹션 -->
+    <section id="episodes" class="section section-dark">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label">RECOMMENDED EPISODES</span>
+          <h2>필수 시청 에피소드</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="black">검은 조직</button>
+          <button class="filter-btn" data-filter="mystery">레전드 추리</button>
+          <button class="filter-btn" data-filter="kid">괴도 키드</button>
+        </div>
+
+        <div id="episode-grid" class="card-grid">
+          <!-- 자바스크립트가 카드를 여기에 렌더링합니다 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 추천 극장판 섹션 -->
+    <section id="movies" class="section container">
+      <div class="section-header text-center">
+        <span class="section-label">THEATRICAL EDITION</span>
+        <h2>강력 추천 극장판 BEST</h2>
+      </div>
+      <div id="movie-grid" class="card-grid-movie">
+        <!-- 자바스크립트가 카드를 여기에 렌더링합니다 -->
+      </div>
+    </section>
+
+    <!-- 등장인물 섹션 -->
+    <section id="characters" class="section section-dark">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label">CHARACTER DOSSIER</span>
+          <h2>주요 등장인물</h2>
+        </div>
+        <div id="character-grid" class="char-grid">
+          <!-- 자바스크립트가 카드를 여기에 렌더링합니다 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 등장인물 상세 모달 -->
+  <div id="char-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog">
+      <button id="modal-close" class="modal-close">&times;</button>
+      <div class="modal-content-flex">
+        <img id="modal-img" src="" alt="" class="modal-char-img" />
+        <div class="modal-details">
+          <span id="modal-role" class="modal-badge"></span>
+          <h3 id="modal-name"></h3>
+          <p id="modal-en" class="modal-en"></p>
+          <div class="modal-divider"></div>
+          <p id="modal-desc" class="modal-desc"></p>
+          <p class="modal-quote"><strong id="modal-keyword"></strong> <br><em id="modal-quote"></em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>CASE CLOSED ARCHIVE &copy; 2026. All cases solved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- 즐겨찾기 / 시청 체크리스트 (script.js 뒤에 위치해야 합니다) -->
+  <script src="favorites.js"></script>
+</body>
+</html>
